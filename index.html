@@ -33,7 +33,6 @@
   body { margin: 0; background: #1a1714; color: #f2efe9; font-family: 'Inter', system-ui, sans-serif; -webkit-tap-highlight-color: transparent; }
   * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
   a { color: #f2c79a; text-decoration: none; }
-  a:hover { color: #d9843f; }
   h1, h2, h3, h4 { font-family: 'Inter', system-ui, sans-serif; font-weight: 500; letter-spacing: -0.015em; margin: 0; }
   p { text-wrap: pretty; margin: 0; }
   ::selection { background: rgba(217,132,63,0.35); color: #fdf1e4; }
@@ -44,19 +43,28 @@
   #blob3 { width: 75vw; height: 75vw; max-width: 1000px; max-height: 1000px; background: radial-gradient(circle, rgba(217,132,63,0.045) 0%, rgba(217,132,63,0.015) 45%, rgba(217,132,63,0) 75%); filter: blur(180px); }
   .nav-link, .glow-icon { position: relative; }
   .nav-link::before, .glow-icon::before { content: ''; position: absolute; inset: -16px; border-radius: 50%; background: radial-gradient(circle, rgba(217,132,63,0.4) 0%, rgba(217,132,63,0.15) 45%, rgba(217,132,63,0) 75%); filter: blur(8px); opacity: 0; transition: opacity 0.4s cubic-bezier(0.22,1,0.36,1); pointer-events: none; z-index: -1; }
-  .nav-link:hover::before, .glow-icon:hover::before { opacity: 1; }
-  .glow-btn:hover { box-shadow: 0 0 28px 6px rgba(217,132,63,0.3); }
-  .glow-icon:hover { color: #d9843f; }
-  .cta-btn:hover { box-shadow: 0 0 44px 8px rgba(217,132,63,0.35); }
-  .cta-btn-light:hover { box-shadow: 0 0 44px 8px rgba(217,132,63,0.5); }
-  .card-btn:hover { box-shadow: 0 0 32px 6px rgba(217,132,63,0.45); }
-  .showreel-frame:hover, .case-frame:hover { box-shadow: 0 0 0 1px #d9843f, 0 0 56px 10px rgba(217,132,63,0.3); }
   .pkg-card { background:#242019; border-radius:12px; padding:40px; display:flex; flex-direction:column; gap:20px; cursor:pointer; transition: box-shadow 0.4s cubic-bezier(0.22,1,0.36,1), transform 0.4s cubic-bezier(0.22,1,0.36,1); box-shadow: 0 0 0 1px rgba(217,132,63,0.35); }
-  .pkg-card:hover { box-shadow: 0 0 0 1px #d9843f, 0 0 48px 8px rgba(217,132,63,0.28); }
   .pkg-card.open { box-shadow: 0 0 0 1px #d9843f, 0 0 56px 10px rgba(217,132,63,0.32); transform: scale(1.03); }
   .modal-box { background:#242019; border-radius:12px; padding:44px; width:100%; max-height:88vh; overflow:auto; -webkit-overflow-scrolling:touch; overscroll-behavior:contain; box-shadow:0 0 0 1px rgba(217,132,63,0.35); }
   input, textarea { background:#1a1714; border:1px solid #3a332c; border-radius:8px; padding:12px 14px; color:#e9e3da; font-size:16px; font-family:inherit; }
   section, div, footer { position: relative; }
+
+  /* Hover-Effekte nur mit Maus — auf Touch-Geräten bleiben sie sonst nach dem Antippen hängen */
+  @media (hover: hover) and (pointer: fine) {
+    a:hover { color: #d9843f; }
+    .nav-link:hover::before, .glow-icon:hover::before { opacity: 1; }
+    .glow-btn:hover { box-shadow: 0 0 28px 6px rgba(217,132,63,0.3); }
+    .glow-icon:hover { color: #d9843f; }
+    .cta-btn:hover { box-shadow: 0 0 44px 8px rgba(217,132,63,0.35); }
+    .cta-btn-light:hover { box-shadow: 0 0 44px 8px rgba(217,132,63,0.5); }
+    .card-btn:hover { box-shadow: 0 0 32px 6px rgba(217,132,63,0.45); }
+    .showreel-frame:hover, .case-frame:hover { box-shadow: 0 0 0 1px #d9843f, 0 0 56px 10px rgba(217,132,63,0.3); }
+    .pkg-card:hover { box-shadow: 0 0 0 1px #d9843f, 0 0 48px 8px rgba(217,132,63,0.28); }
+    .modal-box button[type="submit"]:hover { background: #f7d6b0 !important; box-shadow: 0 0 32px 4px rgba(217,132,63,0.35); }
+    .modal-close:hover { color: #f2efe9 !important; background: rgba(233,227,218,0.08); }
+    #stickyNav .sn-cta:hover { color: #1a1714; box-shadow: 0 0 28px 4px rgba(217,132,63,0.4); }
+    #stickyNav .sn-link:hover { color: #fdf1e4; }
+  }
 
   /* ============================================================
      MOTION SYSTEM — Easing-Tokens, Reveals, Micro-Interactions
@@ -113,7 +121,6 @@
   }
   .glow-btn:active, .cta-btn:active, .cta-btn-light:active, .card-btn:active, .modal-box button[type="submit"]:active { transform: scale(0.97); }
   .showreel-frame, .case-frame { transition: box-shadow 0.5s var(--ease-out); }
-  .modal-box button[type="submit"]:hover { background: #f7d6b0 !important; box-shadow: 0 0 32px 4px rgba(217,132,63,0.35); }
 
   /* Karten: Cursor-Spotlight + Lift */
   .spot::after {
@@ -128,6 +135,7 @@
   }
   .pkg-card { transition: box-shadow 0.45s var(--ease-out), transform 0.5s var(--ease-out); }
   .pkg-card:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
+  @media (hover: none), (pointer: coarse) { .pkg-card.open { transform: none; } }
 
   /* Paket-CTA klappt weich auf statt zu springen */
   .pkg-cta-wrap { display: grid; grid-template-rows: 0fr; margin-top: -20px; transition: grid-template-rows 0.5s var(--ease-out), margin-top 0.5s var(--ease-out); }
@@ -150,7 +158,6 @@
   .modal-backdrop.open .modal-box { transform: none; transition: transform 0.45s var(--ease-out-expo); }
   .modal-box:focus { outline: none; }
   .modal-close { display: inline-flex; align-items: center; justify-content: center; width: 32px; height: 32px; border-radius: 8px; transition: color 0.2s ease, background-color 0.2s ease; }
-  .modal-close:hover { color: #f2efe9 !important; background: rgba(233,227,218,0.08); }
   input, textarea { transition: border-color 0.2s ease, box-shadow 0.2s ease; }
   input:focus, textarea:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 3px rgba(217,132,63,0.15); }
   input::placeholder, textarea::placeholder { color: #7d766b; }
@@ -169,14 +176,13 @@
   #stickyNav .sn-logo img { height: 52px; width: auto; display: block; }
   #stickyNav .sn-links { position: relative; display: flex; gap: 4px; margin-right: 16px; }
   #stickyNav .sn-link { position: relative; z-index: 1; font-size: 14px; color: #ded8cb; padding: 8px 14px; border-radius: 8px; transition: color 0.25s ease; }
-  #stickyNav .sn-link:hover, #stickyNav .sn-link.is-current { color: #fdf1e4; }
+  #stickyNav .sn-link.is-current { color: #fdf1e4; }
   #stickyNav .sn-pill {
     position: absolute; top: 0; left: 0; height: 100%; width: 0; border-radius: 8px; opacity: 0; pointer-events: none;
     background: rgba(217,132,63,0.14); box-shadow: inset 0 0 0 1px rgba(217,132,63,0.35), 0 0 18px rgba(217,132,63,0.18);
     transition: translate 0.5s var(--ease-out-expo), width 0.5s var(--ease-out-expo), opacity 0.3s ease;
   }
   #stickyNav .sn-cta { display: inline-flex; align-items: center; font-size: 14px; font-weight: 500; color: #1a1714; background: var(--accent-soft); border-radius: 8px; padding: 9px 18px; white-space: nowrap; }
-  #stickyNav .sn-cta:hover { color: #1a1714; box-shadow: 0 0 28px 4px rgba(217,132,63,0.4); }
   @media (max-width: 860px) {
     #stickyNav .sn-inner { padding: 0 16px 0 20px; height: 60px; }
     #stickyNav .sn-logo img { height: 44px; }
@@ -263,7 +269,6 @@
   .hx-sticky { max-width: 1180px; margin: 0 auto; padding: 0 40px 120px; }
   .hx-headrow { display: flex; align-items: flex-end; justify-content: space-between; gap: 24px; margin-bottom: 48px; }
   .hx-counter { display: none; font-size: 13px; letter-spacing: 0.14em; color: #8a8377; font-variant-numeric: tabular-nums; white-space: nowrap; }
-  .hx-cur { color: var(--accent-soft); }
   .hx-track { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; }
   .hx-card {
     position: relative; display: flex; flex-direction: column; gap: 18px; padding: 18px 18px 26px; border-radius: 14px; background: #221e19;
@@ -311,6 +316,42 @@
   @media (max-width: 860px) {
     .hx-sticky { padding-left: 24px !important; padding-right: 24px !important; padding-bottom: 56px; }
     .hx-track { grid-template-columns: 1fr; gap: 16px; }
+  }
+
+  /* In der Walze sind die Karten-Grafiken schmaler: Funnel-Stufen kompakter */
+  .hx.hx-on .v-funnel .steps { left: 10px; right: 10px; bottom: 12px; gap: 4px; }
+  .hx.hx-on .v-funnel .st { padding: 3px 7px; font-size: 9px; letter-spacing: 0.04em; }
+  .hx.hx-on .v-funnel .ar { font-size: 9px; }
+
+  /* Walze auf dem Handy: Kopf oben, Sichtfenster füllt den Rest */
+  @media (max-width: 860px) {
+    .hx.hx-on .hx-sticky {
+      height: 100vh; height: 100svh; grid-template-columns: 1fr; grid-template-rows: auto minmax(0, 1fr); gap: 16px; align-items: stretch;
+      padding-top: 76px !important; padding-bottom: 18px !important;
+    }
+    .hx.hx-on .hx-headrow { display: flex; align-items: flex-end; justify-content: space-between; gap: 16px; }
+    .hx.hx-on .hx-headrow h2 { font-size: 22px !important; }
+    .hx.hx-on .hx-counter { margin-top: 0; font-size: 12px; gap: 6px; }
+    .hx.hx-on .hx-counter .hx-odo { font-size: 44px; }
+    .hx.hx-on .hx-viewport { height: auto; border-radius: 18px; }
+    .hx.hx-on .hx-track {
+      -webkit-mask-image: linear-gradient(180deg, transparent 0%, #000 16%, #000 84%, transparent 100%);
+              mask-image: linear-gradient(180deg, transparent 0%, #000 16%, #000 84%, transparent 100%);
+    }
+    .hx.hx-on .hx-card {
+      width: calc(100% - 28px); height: 326px; margin: -163px 0 0 calc((100% - 28px) / -2);
+      grid-template-columns: 1fr; grid-template-rows: 168px auto; align-items: start; gap: 12px; padding: 12px;
+    }
+    .hx.hx-on .hx-card .hx-visual { height: 168px; }
+    .hx.hx-on .hx-card .hx-meta { padding: 0 4px; }
+    .hx.hx-on .hx-card h3 { font-size: 17px; margin-bottom: 6px; }
+    .hx.hx-on .hx-card p { font-size: 13px; }
+    .hx.hx-on .hx-num { margin-bottom: 6px; }
+    .hx.hx-on .hx-payline { height: 344px; margin-top: -172px; }
+    .hx.hx-on .v-cam .subject { top: 44px; width: 52px; height: 64px; margin-left: -26px; border-radius: 26px 26px 10px 10px; background: radial-gradient(circle at 50% 30%, rgba(242,199,154,0.22) 0 16px, transparent 17px), linear-gradient(180deg, transparent 36px, rgba(242,199,154,0.12) 37px); }
+    .hx.hx-on .v-cam .wave { bottom: 20px; height: 22px; }
+    .hx.hx-on .v-research .lens { transition-duration: 1.4s; }
+    .hx.hx-on .played .v-research .lens { transform: translate(110px, 40px); }
   }
 
   /* Mini-Szenen in den Karten */
@@ -456,7 +497,7 @@
     .m-h1 { font-size: 34px !important; }
     .m-h2 { font-size: 26px !important; }
     .m-sub { font-size: 16px !important; }
-    .m-grid2, .m-grid3, .m-grid4, .m-pkg-grid, .m-about-grid { grid-template-columns: 1fr !important; }
+    .m-grid2, .m-grid3, .m-pkg-grid, .m-about-grid { grid-template-columns: 1fr !important; }
     .m-about-img { width: 140px !important; height: 140px !important; }
     .m-cta-h2 { font-size: 28px !important; }
     .m-footer { flex-direction: column; align-items: flex-start; gap: 14px; }
@@ -782,10 +823,10 @@
 <div class="modal-backdrop" id="contactModal" onclick="closeContact(event)">
   <div class="modal-box" onclick="event.stopPropagation()" style="max-width:520px">
     <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:8px">
-      <h3 style="font-size:22px">Vereinbaren Sie jetzt ein kostenloses Strategiegespräch</h3>
+      <h3 style="font-size:22px">Vereinbare jetzt dein kostenloses Strategiegespräch</h3>
       <a href="#" onclick="closeContact(event)" class="modal-close" aria-label="Schließen" style="font-size:20px;color:#8a8377">×</a>
     </div>
-    <p style="font-size:14px;color:#a39a8c;margin:0 0 24px">Wir melden uns kurzfristig bei Ihnen zurück.</p>
+    <p style="font-size:14px;color:#a39a8c;margin:0 0 24px">Wir melden uns kurzfristig bei dir zurück.</p>
     <form onsubmit="submitContact(event)" style="display:flex;flex-direction:column;gap:16px">
       <input type="text" name="name" placeholder="Name" required>
       <input type="email" name="email" placeholder="E-Mail" required>
@@ -1328,7 +1369,7 @@ function t(t,i,e){return Math.max(t,Math.min(i,e))}var i=class{isRunning=!1;valu
   var hxOn = false, hxRadius = 380, hxTarget = 0, hxCurrent = -1, hxVel = 0, hxRunning = false, hxIndex = -1;
   function hxLayout(){
     if (!hxSec) return;
-    var want = !reduceMotion && window.innerWidth > 860 && window.innerHeight >= 640;
+    var want = !reduceMotion && (window.innerWidth > 860 ? window.innerHeight >= 640 : window.innerHeight >= 560);
     hxSec.classList.toggle('hx-on', want);
     hxOn = want;
     if (!hxOn) {
@@ -1341,7 +1382,8 @@ function t(t,i,e){return Math.max(t,Math.min(i,e))}var i=class{isRunning=!1;valu
     var h = hxCards[0].offsetHeight;
     hxRadius = (h + 26) / (2 * Math.tan(HX_STEP / 2 * Math.PI / 180));
     // Pro Karte ca. 75 % Bildschirmhöhe Scrollweg
-    hxSec.style.height = (window.innerHeight * (1 + 0.75 * (hxCards.length - 1)) + window.innerHeight * 0.3) + 'px';
+    var vh = window.innerHeight;
+    hxSec.style.height = (vh * (1 + 0.75 * (hxCards.length - 1)) + vh * 0.3) + 'px';
   }
   function hxStepped(raw){
     // Jede Karte bleibt eine Weile stehen, dazwischen rollt die Walze weiter
@@ -1506,10 +1548,16 @@ function t(t,i,e){return Math.max(t,Math.min(i,e))}var i=class{isRunning=!1;valu
   function onScroll(){ if (!scrollRaf) scrollRaf = requestAnimationFrame(onScrollFrame); }
 
   window.addEventListener('scroll', onScroll, { passive: true });
-  var resizeT = null;
+  var resizeT = null, lastW = window.innerWidth;
   window.addEventListener('resize', function(){
     clearTimeout(resizeT);
-    resizeT = setTimeout(function(){ blobW2 = 0; hxLayout(); hxCurrent = -1; onScroll(); if (lenis) lenis.resize(); }, 120);
+    resizeT = setTimeout(function(){
+      var widthChanged = window.innerWidth !== lastW;
+      lastW = window.innerWidth;
+      // Auf Touch-Geräten ändert die Adressleiste nur die Höhe – dann nichts neu layouten
+      if (!widthChanged && !finePointer) { onScroll(); return; }
+      blobW2 = 0; hxLayout(); hxCurrent = -1; onScroll(); if (lenis) lenis.resize();
+    }, 120);
   });
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(function(){ hxLayout(); onScroll(); });
   hxLayout();
