@@ -39,7 +39,7 @@ body{
 .himmel{position:fixed;inset:0;z-index:0;pointer-events:none;
   background:url(img/erde.jpg) center 100%/cover no-repeat,radial-gradient(120% 70% at 30% 20%,#2a1d6b 0%,#170f3a 55%,#120a2a 100%);opacity:.9}
 .himmel::after{content:"";position:absolute;inset:0;
-  background:linear-gradient(180deg,rgba(20,12,46,.35) 0%,rgba(20,12,46,.55) 45%,rgba(20,12,46,.82) 100%)}
+  background:linear-gradient(180deg,rgba(12,7,30,.78) 0%,rgba(20,12,46,.42) 16%,rgba(20,12,46,.5) 50%,rgba(20,12,46,.8) 80%,rgba(8,4,20,.97) 100%)}
 .wrap{position:relative;z-index:1;max-width:560px;margin:0 auto;padding:56px 16px 40px}
 
 /* Kopf */
@@ -54,11 +54,11 @@ h1 span{color:var(--orange1)}
 .marker{display:inline-block;margin-top:10px;padding:4px 14px 6px;border-radius:12px;transform:rotate(-1.5deg);
   background:linear-gradient(90deg,var(--orange1),var(--orange2));color:var(--dunkel);
   font-weight:900;font-size:clamp(17px,4.6vw,21px);box-shadow:0 0 24px rgba(255,138,61,.45)}
-.unter{color:var(--leise);font-size:16px;margin-top:16px;line-height:1.45}
+.unter{color:#dcd5f5;font-size:16px;margin-top:16px;line-height:1.45}
 
 /* Abschnitte */
 section{margin-top:30px}
-h2{font-weight:900;font-size:13px;letter-spacing:.16em;text-transform:uppercase;color:var(--leise);margin:0 4px 12px}
+h2{font-weight:900;font-size:13px;letter-spacing:.16em;text-transform:uppercase;color:rgba(255,255,255,.85);margin:0 4px 12px}
 
 /* Hauptkarte YouTube */
 .haupt{display:block;text-decoration:none;color:inherit;border-radius:22px;overflow:hidden;
@@ -76,9 +76,13 @@ h2{font-weight:900;font-size:13px;letter-spacing:.16em;text-transform:uppercase;
 /* Link-Zeilen */
 .links{display:grid;grid-template-columns:minmax(0,1fr);gap:10px}
 .zeile{display:flex;align-items:center;gap:14px;min-height:62px;padding:12px 16px;border-radius:16px;
-  text-decoration:none;color:inherit;background:var(--karte);border:1px solid var(--rand);
+  text-decoration:none;color:inherit;
+  background:linear-gradient(135deg,rgba(255,255,255,.13),rgba(255,255,255,.04));
+  border:1px solid rgba(255,255,255,.17);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.2),0 10px 28px rgba(5,2,20,.35);
+  -webkit-backdrop-filter:blur(14px) saturate(140%);backdrop-filter:blur(14px) saturate(140%);
   transition:background .3s ease,border-color .3s ease,box-shadow .3s ease}
-.zeile .ico{flex:none;width:38px;height:38px;border-radius:11px;display:grid;place-items:center;background:rgba(255,255,255,.08)}
+.zeile .ico{flex:none;width:38px;height:38px;border-radius:11px;display:grid;place-items:center;background:rgba(255,255,255,.1);box-shadow:inset 0 1px 0 rgba(255,255,255,.15)}
 .zeile .ico svg{width:20px;height:20px;fill:currentColor}
 .zeile .txt{flex:1;min-width:0}
 .zeile b{display:block;font-weight:800;font-size:16px}
@@ -91,26 +95,32 @@ h2{font-weight:900;font-size:13px;letter-spacing:.16em;text-transform:uppercase;
 /* Empfehlungen */
 .empf .zeile{border-color:rgba(95,227,255,.28)}
 .empf .ico{background:rgba(95,227,255,.12);color:var(--cyan)}
-.empf .zeile.top{border:1px solid rgba(255,180,83,.6);background:rgba(255,138,61,.1);
-  box-shadow:0 0 0 1px rgba(255,138,61,.18),0 0 34px rgba(255,138,61,.24)}
+.empf .zeile.top{min-height:88px;padding:18px 18px;gap:16px;border-radius:20px;
+  border:1px solid rgba(255,180,83,.65);
+  background:linear-gradient(135deg,rgba(255,170,90,.2),rgba(255,138,61,.06));
+  box-shadow:inset 0 1px 0 rgba(255,220,180,.28),0 0 0 1px rgba(255,138,61,.18),0 0 38px rgba(255,138,61,.28)}
+.empf .zeile.top .ico{width:52px;height:52px;border-radius:15px}
+.empf .zeile.top .ico svg{width:26px;height:26px}
+.empf .zeile.top small{font-size:14.5px}
 .empf .zeile.top .ico{background:linear-gradient(135deg,var(--orange1),var(--orange2));color:var(--dunkel);box-shadow:0 0 16px rgba(255,138,61,.45)}
-.empf .zeile.top b{font-weight:900;font-size:17px}
+.empf .zeile.top b{font-weight:900;font-size:20px}
 .anzeige{display:inline-block;vertical-align:3px;margin-left:6px;font-size:10px;font-weight:900;letter-spacing:.1em;text-transform:uppercase;
   color:var(--leise);border:1px solid var(--rand);border-radius:6px;padding:2px 6px}
 .hinweis{color:var(--leise);font-size:12.5px;line-height:1.5;margin:10px 4px 0}
 
 /* weitere Kanäle */
-.weiter .zeile{background:rgba(255,255,255,.04)}
 
 @media (hover:hover){
   .haupt:hover{box-shadow:0 0 0 1px rgba(255,138,61,.3),0 24px 60px rgba(0,0,0,.5),0 0 54px rgba(255,138,61,.3)}
-  .zeile:hover{background:rgba(255,255,255,.12);border-color:rgba(255,255,255,.28)}
-  .empf .zeile.top:hover{background:rgba(255,138,61,.16);border-color:rgba(255,180,83,.85);box-shadow:0 0 0 1px rgba(255,138,61,.3),0 0 48px rgba(255,138,61,.35)}
+  .zeile:hover{background:linear-gradient(135deg,rgba(255,255,255,.18),rgba(255,255,255,.07));border-color:rgba(255,255,255,.3)}
+  .empf .zeile.top:hover{background:linear-gradient(135deg,rgba(255,170,90,.28),rgba(255,138,61,.1));border-color:rgba(255,180,83,.85);box-shadow:0 0 0 1px rgba(255,138,61,.3),0 0 48px rgba(255,138,61,.35)}
 }
 a:focus-visible{outline:3px solid var(--cyan);outline-offset:3px}
 
 footer{margin-top:40px;text-align:center;color:var(--leise);font-size:13px;line-height:1.7}
 footer a{color:var(--leise)}
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){.zeile{background:rgba(30,20,70,.78)}}
+@media (prefers-reduced-transparency:reduce){.zeile{-webkit-backdrop-filter:none;backdrop-filter:none;background:rgba(30,20,70,.85)}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style>
 </head>
@@ -141,11 +151,11 @@ footer a{color:var(--leise)}
     <div class="reihe">
       <a class="zeile" href="https://www.tiktok.com/@reintheoretisch.youtube" target="_blank" rel="noopener">
         <span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16.6 2h-3.4v13.3a2.9 2.9 0 1 1-2.9-2.9c.3 0 .6 0 .8.1V9a6.3 6.3 0 1 0 5.5 6.3V8.6a8 8 0 0 0 4.6 1.5V6.7a4.7 4.7 0 0 1-4.6-4.7z"/></svg></span>
-        <span class="txt"><b>TikTok</b><small>Kurze Szenarios</small></span>
+        <span class="txt"><b>TikTok</b><small>Kurze Szenarien</small></span>
       </a>
       <a class="zeile" href="https://www.instagram.com/reintheoretisch.youtube/" target="_blank" rel="noopener">
         <span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 7.2a4.8 4.8 0 1 0 0 9.6 4.8 4.8 0 0 0 0-9.6zm0 7.9a3.1 3.1 0 1 1 0-6.2 3.1 3.1 0 0 1 0 6.2zM17.1 5.8a1.1 1.1 0 1 0 0 2.2 1.1 1.1 0 0 0 0-2.2zM16.4 2H7.6A5.6 5.6 0 0 0 2 7.6v8.8A5.6 5.6 0 0 0 7.6 22h8.8a5.6 5.6 0 0 0 5.6-5.6V7.6A5.6 5.6 0 0 0 16.4 2zm3.9 14.4a3.9 3.9 0 0 1-3.9 3.9H7.6a3.9 3.9 0 0 1-3.9-3.9V7.6a3.9 3.9 0 0 1 3.9-3.9h8.8a3.9 3.9 0 0 1 3.9 3.9z"/></svg></span>
-        <span class="txt"><b>Instagram</b><small>Kurze Szenarios</small></span>
+        <span class="txt"><b>Instagram</b><small>Kurze Szenarien</small></span>
       </a>
     </div>
   </section>
