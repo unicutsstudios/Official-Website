@@ -4,7 +4,7 @@
 <meta name='impact-site-verification' value='69432819-2557-410f-abdf-02e397d463fd'>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Rein theoretisch – Links</title>
+<title>Rein theoretisch. – YouTube, Podcast und Links</title>
 <meta name="description" content="Rein theoretisch: Jede Theorie hat einen Kern, der stimmt. Ganze Filme auf YouTube. Alle Kanäle, Empfehlungen und Lese-Tipps an einem Ort.">
 <meta name="theme-color" content="#140c2e">
 <link rel="icon" type="image/png" href="img/icon.png">
@@ -19,6 +19,13 @@
 <link rel="preload" href="img/erde.jpg" as="image">
 <link rel="preload" href="fonts/righteous.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/nunito-latin-900.woff2" as="font" type="font/woff2" crossorigin>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"Organization","name":"Rein theoretisch.","alternateName":["Rein theoretisch","Rt."],
+"url":"https://unicutsstudios.de/rt/","logo":"https://unicutsstudios.de/rt/img/profil.jpg",
+"description":"Filmische Was-wäre-wenn-Szenarien zu Geschichte, Geopolitik, Religion und Theorien. Ganze Filme auf YouTube, auch als Podcast.",
+"parentOrganization":{"@type":"Organization","name":"UNICUTS","url":"https://unicutsstudios.de/"},
+"sameAs":["https://www.youtube.com/@reintheoretisch","https://open.spotify.com/show/60eIiBIKpDmzWFjW2hF3o2","https://www.tiktok.com/@reintheoretisch.youtube","https://www.instagram.com/reintheoretisch.youtube/"]}
+</script>
 <style>
 @font-face{font-family:Righteous;font-weight:400;font-display:swap;src:url(fonts/righteous.woff2) format("woff2")}
 @font-face{font-family:Nunito;font-weight:700;font-display:swap;src:url(fonts/nunito-latin-700.woff2) format("woff2")}
@@ -92,6 +99,10 @@ h2{font-weight:900;font-size:13px;letter-spacing:.16em;text-transform:uppercase;
 .reihe .zeile{flex-direction:column;align-items:flex-start;gap:10px}
 .reihe .pfeil{display:none}
 
+.spotify{margin-top:10px}
+.spotify .ico{background:rgba(30,215,96,.16);color:#1ed760}
+@media (hover:hover){.spotify:hover{border-color:rgba(30,215,96,.5)}}
+
 /* Empfehlungen */
 .empf .zeile{border-color:rgba(95,227,255,.28)}
 .empf .ico{background:rgba(95,227,255,.12);color:var(--cyan)}
@@ -108,6 +119,16 @@ h2{font-weight:900;font-size:13px;letter-spacing:.16em;text-transform:uppercase;
   color:var(--leise);border:1px solid var(--rand);border-radius:6px;padding:2px 6px}
 .hinweis{color:var(--leise);font-size:12.5px;line-height:1.5;margin:10px 4px 0}
 
+.unterh{font-weight:800;font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:rgba(255,255,255,.62);margin:22px 4px 10px}
+.buecher .zeile{min-height:0;padding:12px 14px;align-items:flex-start}
+.buecher .ico{width:34px;height:34px;border-radius:10px;margin-top:2px;color:var(--orange1)}
+.buecher .ico svg{width:17px;height:17px}
+.buecher b{font-size:15.5px}
+.buecher i{display:block;font-style:normal;font-weight:700;font-size:12.5px;color:rgba(255,255,255,.55);margin-top:1px}
+.buecher small{margin-top:4px}
+.thema{display:inline-block;font-size:10px;font-weight:900;letter-spacing:.12em;text-transform:uppercase;color:var(--orange1);margin-bottom:3px}
+.buecher .cover{flex:none;width:56px;height:auto;aspect-ratio:132/199;border-radius:4px;object-fit:cover;box-shadow:0 6px 16px rgba(5,2,20,.55),0 0 0 1px rgba(255,255,255,.12)}
+.buecher .zeile{gap:14px;align-items:center}
 /* weitere Kanäle */
 
 @media (hover:hover){
@@ -144,6 +165,11 @@ footer a{color:var(--leise)}
         <span><b>Ganze Filme auf YouTube</b><small>@reintheoretisch · neue Filme jeden Sonntag</small></span>
       </div>
     </a>
+    <a class="zeile spotify" href="https://open.spotify.com/show/60eIiBIKpDmzWFjW2hF3o2" target="_blank" rel="noopener">
+      <span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm4.6 14.4a.62.62 0 0 1-.86.2c-2.35-1.43-5.3-1.76-8.79-.96a.62.62 0 1 1-.28-1.22c3.81-.87 7.09-.5 9.72 1.12.3.18.39.56.21.86zm1.22-2.73a.78.78 0 0 1-1.07.26c-2.69-1.65-6.79-2.13-9.97-1.17a.78.78 0 1 1-.45-1.49c3.63-1.1 8.15-.57 11.24 1.33.37.22.48.7.25 1.07zm.1-2.84C14.7 8.92 9.38 8.74 6.3 9.68a.94.94 0 1 1-.54-1.8c3.53-1.07 9.4-.86 13.1 1.34a.94.94 0 0 1-.95 1.61z"/></svg></span>
+      <span class="txt"><b>Auch als Podcast hören</b><small>Rein theoretisch auf Spotify</small></span>
+      <span class="pfeil" aria-hidden="true">›</span>
+    </a>
   </section>
 
   <!-- 2) Kurzclips -->
@@ -175,6 +201,28 @@ footer a{color:var(--leise)}
         <span class="txt"><b>Titel <span class="anzeige">Anzeige</span></b><small>Kurzer Satz, warum das zum Film passt</small></span>
       </a>
       -->
+    </div>
+    <h3 class="unterh">Buchempfehlungen</h3>
+    <div class="links buecher">
+      <a class="zeile buch" href="https://blinkist.o6eiov.net/schockstrategie" target="_blank" rel="sponsored noopener">
+        <img class="cover" src="img/buch/schockstrategie.jpg" alt="Cover: Die Schock-Strategie" width="66" height="100" loading="lazy" decoding="async">
+        <span class="txt"><span class="thema">Krisen</span><b>Die Schock-Strategie <span class="anzeige">Anzeige</span></b><i>Naomi Klein</i><small>Wie Krisen genutzt werden, um durchzusetzen, was sonst keiner mitmachen würde</small></span>
+      </a>
+      <a class="zeile buch" href="https://blinkist.o6eiov.net/werdenwindsaet" target="_blank" rel="sponsored noopener">
+        <img class="cover" src="img/buch/werdenwindsaet.jpg" alt="Cover: Wer den Wind sät" width="66" height="100" loading="lazy" decoding="async">
+        <span class="txt"><span class="thema">Geopolitik</span><b>Wer den Wind sät <span class="anzeige">Anzeige</span></b><i>Michael Lüders</i><small>Was der Westen im Nahen Osten angerichtet hat und warum wir heute die Folgen tragen</small></span>
+      </a>
+      
+      <a class="zeile buch" href="https://blinkist.o6eiov.net/nexus" target="_blank" rel="sponsored noopener">
+        <img class="cover" src="img/buch/nexus.jpg" alt="Cover: Nexus" width="66" height="100" loading="lazy" decoding="async">
+        <span class="txt"><span class="thema">KI</span><b>Nexus <span class="anzeige">Anzeige</span></b><i>Yuval Noah Harari</i><small>Warum KI die erste Technik ist, die selbst entscheidet, und wer dann die Macht hat</small></span>
+      </a>
+      <a class="zeile buch" href="https://blinkist.o6eiov.net/chronik" target="_blank" rel="sponsored noopener">
+        <img class="cover" src="img/buch/chronik.jpg" alt="Cover: Chronik einer angekündigten Krise" width="66" height="100" loading="lazy" decoding="async">
+        <span class="txt"><span class="thema">Corona</span><b>Chronik einer angekündigten Krise <span class="anzeige">Anzeige</span></b><i>Paul Schreyer</i><small>Wie eine Pandemie jahrelang geprobt wurde, bevor sie kam</small></span></a><a class="zeile buch" href="https://blinkist.o6eiov.net/chemieimessen" target="_blank" rel="sponsored noopener">
+        <img class="cover" src="img/buch/chemieimessen.jpg" alt="Cover: Chemie im Essen" width="66" height="100" loading="lazy" decoding="async">
+        <span class="txt"><span class="thema">Ernährung</span><b>Chemie im Essen <span class="anzeige">Anzeige</span></b><i>Hans-Ulrich Grimm</i><small>Was Zusatzstoffe in hochverarbeitetem Essen im Körper anrichten</small></span>
+      </a>
     </div>
     <p class="hinweis">Mit „Anzeige“ markierte Links sind Affiliate-Links. Wenn du darüber etwas abschließt oder kaufst, bekomme ich eine kleine Provision. Für dich ändert sich am Preis nichts.</p>
   </section>
