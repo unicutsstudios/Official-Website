@@ -103,18 +103,30 @@ h2{font-weight:900;font-size:13px;letter-spacing:.16em;text-transform:uppercase;
 .spotify .ico{background:rgba(30,215,96,.16);color:#1ed760}
 @media (hover:hover){.spotify:hover{border-color:rgba(30,215,96,.5)}}
 
+/* KI-Setup */
+.setup .links{display:grid;grid-template-columns:minmax(0,1fr);gap:10px}
+.setup-intro{color:var(--leise);font-size:14px;line-height:1.45;margin:-4px 4px 12px}
+.rabatt{display:inline-block;margin-top:8px;padding:3px 9px;border-radius:999px;font-size:12px;white-space:nowrap;font-weight:900;color:var(--dunkel);background:linear-gradient(135deg,var(--orange1),var(--orange2));box-shadow:0 0 14px rgba(255,138,61,.35)}
+
+.setup .zeile.top.neutral{text-decoration:none;color:inherit;border:1px solid rgba(255,255,255,.17);background:linear-gradient(135deg,rgba(255,255,255,.13),rgba(255,255,255,.04));box-shadow:inset 0 1px 0 rgba(255,255,255,.2),0 10px 28px rgba(5,2,20,.35)}
+.setup .zeile.top.neutral .ico{background:rgba(95,227,255,.14);color:var(--cyan);box-shadow:inset 0 1px 0 rgba(255,255,255,.15)}
+
+.rabatt-hinweis{display:block;margin:4px 0 0 2px;font-size:12px;font-weight:800;color:var(--orange1)}
+
+@media (hover:hover){.setup .zeile.top.neutral:hover{border-color:rgba(95,227,255,.5);background:linear-gradient(135deg,rgba(255,255,255,.17),rgba(255,255,255,.06))}}
+
 /* Empfehlungen */
 .empf .zeile{border-color:rgba(95,227,255,.28)}
 .empf .ico{background:rgba(95,227,255,.12);color:var(--cyan)}
-.empf .zeile.top{min-height:88px;padding:18px 18px;gap:16px;border-radius:20px;
+:is(.empf,.setup) .zeile.top{min-height:88px;padding:18px 18px;gap:16px;border-radius:20px;
   border:1px solid rgba(255,180,83,.65);
   background:linear-gradient(135deg,rgba(255,170,90,.2),rgba(255,138,61,.06));
   box-shadow:inset 0 1px 0 rgba(255,220,180,.28),0 0 0 1px rgba(255,138,61,.18),0 0 38px rgba(255,138,61,.28)}
-.empf .zeile.top .ico{width:52px;height:52px;border-radius:15px}
-.empf .zeile.top .ico svg{width:26px;height:26px}
-.empf .zeile.top small{font-size:14.5px}
-.empf .zeile.top .ico{background:linear-gradient(135deg,var(--orange1),var(--orange2));color:var(--dunkel);box-shadow:0 0 16px rgba(255,138,61,.45)}
-.empf .zeile.top b{font-weight:900;font-size:20px}
+:is(.empf,.setup) .zeile.top .ico{width:52px;height:52px;border-radius:15px}
+:is(.empf,.setup) .zeile.top .ico svg{width:26px;height:26px}
+:is(.empf,.setup) .zeile.top small{font-size:14.5px}
+:is(.empf,.setup) .zeile.top .ico{background:linear-gradient(135deg,var(--orange1),var(--orange2));color:var(--dunkel);box-shadow:0 0 16px rgba(255,138,61,.45)}
+:is(.empf,.setup) .zeile.top b{font-weight:900;font-size:20px}
 .anzeige{display:inline-block;vertical-align:3px;margin-left:6px;font-size:10px;font-weight:900;letter-spacing:.1em;text-transform:uppercase;
   color:var(--leise);border:1px solid var(--rand);border-radius:6px;padding:2px 6px}
 .hinweis{color:var(--leise);font-size:12.5px;line-height:1.5;margin:10px 4px 0}
@@ -129,12 +141,16 @@ h2{font-weight:900;font-size:13px;letter-spacing:.16em;text-transform:uppercase;
 .thema{display:inline-block;font-size:10px;font-weight:900;letter-spacing:.12em;text-transform:uppercase;color:var(--orange1);margin-bottom:3px}
 .buecher .cover{flex:none;width:56px;height:auto;aspect-ratio:132/199;border-radius:4px;object-fit:cover;box-shadow:0 6px 16px rgba(5,2,20,.55),0 0 0 1px rgba(255,255,255,.12)}
 .buecher .zeile{gap:14px;align-items:center}
+.unterh.erste{margin-top:2px}
+.blinks{margin-top:10px}
+.buecher .cover.ph{display:grid;place-items:center;width:56px;aspect-ratio:132/199;border-radius:4px;background:linear-gradient(160deg,rgba(255,180,83,.25),rgba(255,138,61,.08));box-shadow:0 0 0 1px rgba(255,180,83,.35)}
+.buecher .cover.ph svg{width:22px;height:22px;fill:var(--orange1)}
 /* weitere Kanäle */
 
 @media (hover:hover){
   .haupt:hover{box-shadow:0 0 0 1px rgba(255,138,61,.3),0 24px 60px rgba(0,0,0,.5),0 0 54px rgba(255,138,61,.3)}
   .zeile:hover{background:linear-gradient(135deg,rgba(255,255,255,.18),rgba(255,255,255,.07));border-color:rgba(255,255,255,.3)}
-  .empf .zeile.top:hover{background:linear-gradient(135deg,rgba(255,170,90,.28),rgba(255,138,61,.1));border-color:rgba(255,180,83,.85);box-shadow:0 0 0 1px rgba(255,138,61,.3),0 0 48px rgba(255,138,61,.35)}
+  :is(.empf,.setup) .zeile.top:not(.neutral):hover{background:linear-gradient(135deg,rgba(255,170,90,.28),rgba(255,138,61,.1));border-color:rgba(255,180,83,.85);box-shadow:0 0 0 1px rgba(255,138,61,.3),0 0 48px rgba(255,138,61,.35)}
 }
 a:focus-visible{outline:3px solid var(--cyan);outline-offset:3px}
 
@@ -186,45 +202,63 @@ footer a{color:var(--leise)}
     </div>
   </section>
 
+  <!-- KI-Setup -->
+  <section class="setup" aria-labelledby="setup-h">
+    <h2 id="setup-h">Mein KI-Video-Setup</h2>
+    <p class="setup-intro">Jeder Film entsteht mit zwei Werkzeugen. Damit arbeite ich jeden Tag.</p>
+    <div class="links">
+      <a class="zeile top" href="https://referral.magnific.com/mzba5hkK" target="_blank" rel="sponsored noopener">
+        <span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l1.9 5.6L19.5 9.5l-5.6 1.9L12 17l-1.9-5.6L4.5 9.5l5.6-1.9zM19 14l.9 2.6 2.6.9-2.6.9L19 21l-.9-2.6-2.6-.9 2.6-.9zM5 15l.7 1.8 1.8.7-1.8.7L5 20l-.7-1.8-1.8-.7 1.8-.7z"/></svg></span>
+        <span class="txt"><b>Magnific <span class="anzeige">Anzeige</span></b><small>Stimmen, Musik, Bilder und Thumbnails</small><span class="rabatt">20 % Rabatt aufs Jahresabo</span><span class="rabatt-hinweis">nur über diesen Link</span></span>
+      </a>
+      <a class="zeile top neutral" href="https://claude.com/product/claude-code" target="_blank" rel="noopener">
+        <span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2zm0 2v12h16V6zm2.3 2.3 1.4-1.4L11.8 11l-4.1 4.1-1.4-1.4L9 11zM12 14h6v2h-6z"/></svg></span>
+        <span class="txt"><b>Claude Code</b><small>Mein Hauptwerkzeug: Recherche, Skript und Animation</small></span>
+      </a>
+    </div>
+  </section>
+
   <!-- 3) Empfehlungen (Affiliate) -->
   <section class="empf" aria-labelledby="empf-h">
     <h2 id="empf-h">Zum Weiterdenken</h2>
+    <h3 class="unterh erste">Bücher, die dich weiterbringen und die wir persönlich absolut empfehlen können</h3>
+    <div class="links buecher">
+      <a class="zeile buch" href="https://link.amazon/B0dAlxN4T" target="_blank" rel="sponsored noopener">
+        <img class="cover" src="img/buch/salim.jpg" alt="Cover: Welt macht Geschichte" width="66" height="100" loading="lazy" decoding="async">
+        <span class="txt"><span class="thema">Geopolitik</span><b>Welt macht Geschichte <span class="anzeige">Anzeige</span></b><i>Salim Samatou</i><small>Wie Geschichte, Macht und Geografie bestimmen, was heute in der Welt passiert. Einfach und klar erklärt, für jeden verständlich</small></span>
+      </a>
+      <a class="zeile buch" href="https://link.amazon/B05Uesnwy" target="_blank" rel="sponsored noopener">
+        <img class="cover" src="img/buch/trading.jpg" alt="Cover: Tradingpsychologie" width="66" height="100" loading="lazy" decoding="async">
+        <span class="txt"><span class="thema">Psychologie</span><b>Tradingpsychologie <span class="anzeige">Anzeige</span></b><i>Mark Douglas · Trading in the Zone</i><small>Trading ist nur der Rahmen. Es geht darum, wie dein Kopf mit Angst, Unsicherheit und Kontrolle umgeht, und wie du klarer denkst und handelst</small></span>
+      </a>
+      <a class="zeile buch" href="https://link.amazon/B06RKhiYQ" target="_blank" rel="sponsored noopener">
+        <img class="cover" src="img/buch/lebon.jpg" alt="Cover: Psychologie der Massen" width="66" height="100" loading="lazy" decoding="async">
+        <span class="txt"><span class="thema">Masse</span><b>Psychologie der Massen <span class="anzeige">Anzeige</span></b><i>Gustave Le Bon</i><small>Warum Menschen in der Gruppe anders handeln als allein, und wie aus Einzelnen eine Masse wird, die Geschichte schreibt</small></span>
+      </a>
+      <a class="zeile buch" href="https://link.amazon/B0a8G1hT8" target="_blank" rel="sponsored noopener">
+        <img class="cover" src="img/buch/verne.jpg" alt="Cover: Der Verne Code" width="66" height="100" loading="lazy" decoding="async">
+        <span class="txt"><span class="thema">Theorien</span><b>Der Verne Code <span class="anzeige">Anzeige</span></b><i>Jesús Cediel</i><small>Anunnaki, Atlantis und die wahre Gestalt der Erde. Theorien abseits des Mainstreams, aus denen ein Teil der Inspiration für die Filme kommt</small></span>
+      </a>
+    </div>
+    <h3 class="unterh">Du bist kein Leser?</h3>
     <div class="links">
-      <!-- AFFILIATE: Blinkist über Impact (Landing: Startseite, SubID rt-linkseite) -->
+      <!-- AFFILIATE: Blinkist über Impact -->
       <a class="zeile top" href="https://blinkist.o6eiov.net/reintheoretisch" target="_blank" rel="sponsored noopener">
         <span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4.5A2.5 2.5 0 0 1 6.5 2H20v17H6.5a1 1 0 0 0 0 2H20v1H6.5A2.5 2.5 0 0 1 4 19.5zm3 1.5v2h9V6z"/></svg></span>
         <span class="txt"><b>Blinkist <span class="anzeige">Anzeige</span></b><small>Die Kernideen aus Sachbüchern in 15 Minuten, zum Lesen oder Hören</small></span>
       </a>
-      <!-- AFFILIATE-PLATZHALTER: weitere Empfehlungen. Zum Aktivieren Kommentar entfernen + href eintragen.
-      <a class="zeile" href="#LINK" target="_blank" rel="sponsored noopener">
-        <span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4.5A2.5 2.5 0 0 1 6.5 2H20v17H6.5a1 1 0 0 0 0 2H20v1H6.5A2.5 2.5 0 0 1 4 19.5zm3 1.5v2h9V6z"/></svg></span>
-        <span class="txt"><b>Titel <span class="anzeige">Anzeige</span></b><small>Kurzer Satz, warum das zum Film passt</small></span>
-      </a>
-      -->
     </div>
-    <h3 class="unterh">Buchempfehlungen</h3>
-    <div class="links buecher">
+    <div class="links buecher blinks">
       <a class="zeile buch" href="https://blinkist.o6eiov.net/schockstrategie" target="_blank" rel="sponsored noopener">
         <img class="cover" src="img/buch/schockstrategie.jpg" alt="Cover: Die Schock-Strategie" width="66" height="100" loading="lazy" decoding="async">
         <span class="txt"><span class="thema">Krisen</span><b>Die Schock-Strategie <span class="anzeige">Anzeige</span></b><i>Naomi Klein</i><small>Wie Krisen genutzt werden, um durchzusetzen, was sonst keiner mitmachen würde</small></span>
       </a>
-      <a class="zeile buch" href="https://blinkist.o6eiov.net/werdenwindsaet" target="_blank" rel="sponsored noopener">
-        <img class="cover" src="img/buch/werdenwindsaet.jpg" alt="Cover: Wer den Wind sät" width="66" height="100" loading="lazy" decoding="async">
-        <span class="txt"><span class="thema">Geopolitik</span><b>Wer den Wind sät <span class="anzeige">Anzeige</span></b><i>Michael Lüders</i><small>Was der Westen im Nahen Osten angerichtet hat und warum wir heute die Folgen tragen</small></span>
-      </a>
-      
       <a class="zeile buch" href="https://blinkist.o6eiov.net/nexus" target="_blank" rel="sponsored noopener">
         <img class="cover" src="img/buch/nexus.jpg" alt="Cover: Nexus" width="66" height="100" loading="lazy" decoding="async">
         <span class="txt"><span class="thema">KI</span><b>Nexus <span class="anzeige">Anzeige</span></b><i>Yuval Noah Harari</i><small>Warum KI die erste Technik ist, die selbst entscheidet, und wer dann die Macht hat</small></span>
       </a>
-      <a class="zeile buch" href="https://blinkist.o6eiov.net/chronik" target="_blank" rel="sponsored noopener">
-        <img class="cover" src="img/buch/chronik.jpg" alt="Cover: Chronik einer angekündigten Krise" width="66" height="100" loading="lazy" decoding="async">
-        <span class="txt"><span class="thema">Corona</span><b>Chronik einer angekündigten Krise <span class="anzeige">Anzeige</span></b><i>Paul Schreyer</i><small>Wie eine Pandemie jahrelang geprobt wurde, bevor sie kam</small></span></a><a class="zeile buch" href="https://blinkist.o6eiov.net/chemieimessen" target="_blank" rel="sponsored noopener">
-        <img class="cover" src="img/buch/chemieimessen.jpg" alt="Cover: Chemie im Essen" width="66" height="100" loading="lazy" decoding="async">
-        <span class="txt"><span class="thema">Ernährung</span><b>Chemie im Essen <span class="anzeige">Anzeige</span></b><i>Hans-Ulrich Grimm</i><small>Was Zusatzstoffe in hochverarbeitetem Essen im Körper anrichten</small></span>
-      </a>
     </div>
-    <p class="hinweis">Mit „Anzeige“ markierte Links sind Affiliate-Links. Wenn du darüber etwas abschließt oder kaufst, bekomme ich eine kleine Provision. Für dich ändert sich am Preis nichts.</p>
+    <p class="hinweis">Mit „Anzeige“ markierte Links sind Affiliate-Links. Wenn du darüber etwas abschließt oder kaufst, bekomme ich eine kleine Provision. Für dich ändert sich am Preis nichts. Als Amazon-Partner verdiene ich an qualifizierten Verkäufen.</p>
   </section>
 
   <!-- 4) Weitere Kanäle -->
