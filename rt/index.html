@@ -145,6 +145,13 @@ section[aria-label="Kurzclips"]{margin-top:10px}
 .kopieren{flex:none;font:inherit;font-weight:900;font-size:13px;cursor:pointer;border:0;border-radius:12px;padding:10px 14px;
   color:var(--dunkel);background:linear-gradient(135deg,var(--orange1),var(--orange2));box-shadow:0 0 16px rgba(255,138,61,.45)}
 @media (max-width:380px){.osmo-grid{grid-template-columns:minmax(0,1fr)}}
+/* Handy: Code über die Anlagen, damit man ihn beim Wischen nicht übersieht */
+@media (max-width:600px){
+  .osmo{display:flex;flex-direction:column}
+  .osmo .code-box{order:1;margin:0 0 10px}
+  .osmo .osmo-grid{order:2}
+  .osmo .hinweis{order:3}
+}
 @media (hover:hover){.geraet:hover{border-color:rgba(95,227,255,.5);box-shadow:inset 0 1px 0 rgba(255,255,255,.25),0 14px 34px rgba(5,2,20,.45)}}
 
 /* Empfehlungen */
