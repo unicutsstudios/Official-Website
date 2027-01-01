@@ -120,6 +120,33 @@ section[aria-label="Kurzclips"]{margin-top:10px}
 
 @media (hover:hover){.setup .zeile.top.neutral:hover{border-color:rgba(95,227,255,.5);background:linear-gradient(135deg,rgba(255,255,255,.17),rgba(255,255,255,.06))}}
 
+/* Osmose */
+.osmo-intro{color:var(--leise);font-size:14px;line-height:1.45;margin:-4px 4px 12px}
+.osmo-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
+.geraet{display:flex;flex-direction:column;text-decoration:none;color:inherit;border-radius:18px;overflow:hidden;
+  background:linear-gradient(160deg,rgba(255,255,255,.12),rgba(255,255,255,.04));
+  border:1px solid rgba(255,255,255,.17);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.2),0 10px 28px rgba(5,2,20,.35);
+  transition:border-color .3s ease,box-shadow .3s ease}
+.geraet img{display:block;width:100%;height:auto;aspect-ratio:16/10;object-fit:cover}
+.geraet .g-txt{display:flex;flex-direction:column;flex:1;padding:12px 14px 14px}
+.geraet .g-tag{align-self:flex-start;font-size:10px;font-weight:900;letter-spacing:.12em;text-transform:uppercase;color:var(--cyan);margin-bottom:4px}
+.geraet b{display:block;font-weight:900;font-size:17px;line-height:1.2}
+.geraet small{display:block;color:var(--leise);font-size:13px;line-height:1.4;margin-top:5px;flex:1}
+.geraet .g-mehr{display:block;margin-top:10px;font-size:13px;font-weight:900;color:var(--orange1)}
+.code-box{display:flex;align-items:center;gap:14px;margin-top:10px;padding:14px 16px;border-radius:18px;
+  border:1px solid rgba(255,180,83,.65);
+  background:linear-gradient(135deg,rgba(255,170,90,.2),rgba(255,138,61,.06));
+  box-shadow:inset 0 1px 0 rgba(255,220,180,.28),0 0 0 1px rgba(255,138,61,.18),0 0 38px rgba(255,138,61,.28)}
+.code-box .c-txt{flex:1;min-width:0}
+.code-box .c-label{display:block;font-size:12px;font-weight:900;letter-spacing:.12em;text-transform:uppercase;color:var(--orange1)}
+.code-box .c-code{display:block;font-weight:900;font-size:26px;letter-spacing:.08em;color:#fff;line-height:1.15;margin-top:2px}
+.code-box .c-sub{display:block;color:#dcd5f5;font-size:13px;margin-top:3px;line-height:1.4}
+.kopieren{flex:none;font:inherit;font-weight:900;font-size:13px;cursor:pointer;border:0;border-radius:12px;padding:10px 14px;
+  color:var(--dunkel);background:linear-gradient(135deg,var(--orange1),var(--orange2));box-shadow:0 0 16px rgba(255,138,61,.45)}
+@media (max-width:380px){.osmo-grid{grid-template-columns:minmax(0,1fr)}}
+@media (hover:hover){.geraet:hover{border-color:rgba(95,227,255,.5);box-shadow:inset 0 1px 0 rgba(255,255,255,.25),0 14px 34px rgba(5,2,20,.45)}}
+
 /* Empfehlungen */
 .empf .zeile{border-color:rgba(95,227,255,.28)}
 .empf .ico{background:rgba(95,227,255,.12);color:var(--cyan)}
@@ -206,6 +233,41 @@ footer a{color:var(--leise)}
     </div>
   </section>
 
+  <!-- Osmose (aqua-global, Vertriebspartner) -->
+  <section class="osmo" aria-labelledby="osmo-h">
+    <h2 id="osmo-h">Mein Wasser-Tipp</h2>
+    <p class="osmo-intro">Ich trinke Osmosewasser, seit ich denken kann. Laut meinem Mathelehrer müsste ich längst tot sein. Diese zwei Anlagen kann ich dir empfehlen, je nachdem, wie du wohnst.</p>
+    <div class="osmo-grid">
+      <a class="geraet" href="https://www.aqua-global.com/?pid=1000112&amp;nav_id=1000108" target="_blank" rel="sponsored noopener">
+        <img src="img/osmose/basic.jpg" alt="Osmoseanlage Basic im Küchenschrank unter der Spüle" width="720" height="450" loading="lazy" decoding="async">
+        <span class="g-txt">
+          <span class="g-tag">Zum Einbauen</span>
+          <b>Basic <span class="anzeige">Anzeige</span></b>
+          <small>Verschwindet im Küchenschrank unter der Spüle. Das Wasser kommt direkt aus dem Hahn, ohne Tank, rund 1 Liter pro Minute.</small>
+          <span class="g-mehr">Zur Basic ›</span>
+        </span>
+      </a>
+      <a class="geraet" href="https://www.aqua-global.com/?pid=1000115&amp;nav_id=1000108" target="_blank" rel="sponsored noopener">
+        <img src="img/osmose/flexible.jpg" alt="Wasserbar Flexible Touch auf der Arbeitsplatte" width="720" height="450" loading="lazy" decoding="async">
+        <span class="g-txt">
+          <span class="g-tag">Ohne Einbau</span>
+          <b>Flexible Touch <span class="anzeige">Anzeige</span></b>
+          <small>Steht auf der Arbeitsplatte, braucht nur Strom und wird von Hand befüllt. Auf Knopfdruck auch heiß, für Tee oder das Babyfläschchen.</small>
+          <span class="g-mehr">Zur Flexible Touch ›</span>
+        </span>
+      </a>
+    </div>
+    <div class="code-box">
+      <span class="c-txt">
+        <span class="c-label">Dein Code im Shop</span>
+        <span class="c-code" id="osmo-code">163909</span>
+        <span class="c-sub">10 % sparen. Damit unterstützt du auch unsere Arbeit.</span>
+      </span>
+      <button class="kopieren" type="button" data-code="163909">Kopieren</button>
+    </div>
+    <p class="hinweis">Ich bin selbstständiger Vertriebspartner der aqua-global GmbH. Bestellst du mit meinem Code, bekomme ich eine Provision. Bei Aktionen kann der Rabatt abweichen.</p>
+  </section>
+
   <!-- KI-Setup -->
   <section class="setup" aria-labelledby="setup-h">
     <h2 id="setup-h">Mein KI-Video-Setup</h2>
@@ -282,5 +344,14 @@ footer a{color:var(--leise)}
     <a href="rechtliches.html#impressum">Impressum</a> · <a href="rechtliches.html#datenschutz">Datenschutz</a>
   </footer>
 </main>
+<script>
+document.querySelectorAll('.kopieren').forEach(function(b){
+  b.addEventListener('click',function(){
+    var c=b.getAttribute('data-code'),ok=function(){b.textContent='Kopiert ✓';setTimeout(function(){b.textContent='Kopieren'},1800)};
+    if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(c).then(ok,function(){})}
+    else{var t=document.createElement('textarea');t.value=c;document.body.appendChild(t);t.select();try{document.execCommand('copy');ok()}catch(e){}t.remove()}
+  });
+});
+</script>
 </body>
 </html>
